@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PARAMA PADI DA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Animation CSS (separate file) -->
+  <link rel="stylesheet" href="animation.css">
+
+
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 10px;
+      background: #0f1220;
+      color: #fff;
+    }
+
+    textarea, select, button, input {
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+
+    button {
+      background: #6c7cff;
+      border: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .note {
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+    }
+    /* ===== SELECT DROPDOWN FIX ===== */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #2a2f45;
+  color: #ffffff;
+
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6c7cff 50%),
+    linear-gradient(135deg, #6c7cff 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Dropdown options */
+select option {
+  background: #1b1f33;
+  color: #ffffff;
+  padding: 10px;
+}
+
+/* Hover & focus */
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(108,124,255,0.5);
+}
+
+/* ===== SELECT DROPDOWN FIX ===== */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #2a2f45;
+  color: #ffffff;
+
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6c7cff 50%),
+    linear-gradient(135deg, #6c7cff 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Dropdown options */
+select option {
+  background: #1b1f33;
+  color: #ffffff;
+  padding: 10px;
+}
+
+/* Hover & focus */
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(108,124,255,0.5);
+}
+
+/* ===== iOS GLASS RIPPLE ===== */
+
+.glass {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Ripple element */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.6) 0%,
+    rgba(255,255,255,0.3) 40%,
+    rgba(255,255,255,0.1) 60%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 15px;
+}
+
+.class {
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.subjects div {
+  padding-left: 15px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.subjects div:hover {
+  opacity: 1;
+}
+
+
+
+
+
+
+  </style>
+</head>
+
+<body>
+
+<div class="container page">
+
+  <h3>📘 PARAMA PADI DA</h3>
+
+  <!-- FORM CARD -->
+   <div class="card">
+    <select id="class">
+      <option>SELECT STD</option>
+      <option>9</option>
+      <option>10</option>
+      <option>11</option>
+      <option>12</option>
+
+    </select>
+
+    <select id="subject">
+      <option>SELECT SUBJECT</option>
+      <option>Maths</option>
+      <option>Physics</option>
+      <option>Chemistry</option>
+      <option>History</option>
+      <option>Geography </option>
+      <option>Tamil question bank</option>
+    </select>
+
+    
+
+
+    <textarea id="content" placeholder="Short note (optional)"></textarea>
+
+   <div class="file-input">
+  <div class="file-btn neon glass ripple-btn">📄 Choose PDF File</div>
+  <input type="file" id="pdf" accept="application/pdf" onchange="showFileName()" />
+</div>
+<div id="fileName" class="file-name"></div>
+
+
+    <button class="neon glass ripple-btn" onclick="saveNote()">Save Note</button>
+
+  </div>
+
+  <!-- NOTES LIST -->
+  <h4>Notes</h4>
+  <div id="loader" class="loader"></div>
+  <div id="list"></div>
+
+</div>
+
+</body>
+</html>
+
+
+<script>
+const API = "http://localhost:5002"
+
+const classSelect = document.getElementById("class")
+const subjectSelect = document.getElementById("subject")
+const contentBox = document.getElementById("content")
+const pdfInput = document.getElementById("pdf")
+const list = document.getElementById("list")
+
+function saveNote() {
+  const form = new FormData()
+  form.append("className", classSelect.value)
+  form.append("subject", subjectSelect.value)
+  form.append("content", contentBox.value)
+
+  if (pdfInput.files[0]) {
+    form.append("pdf", pdfInput.files[0])
+  }
+
+  fetch(API + "/save", {
+    method: "POST",
+    body: form
+  }).then(() => {
+    contentBox.value = ""
+    pdfInput.value = ""
+    loadNotes()
+  })
+}
+
+function loadNotes() {
+  loader.style.display = "block"
+  list.innerHTML = ""
+
+  fetch(
+    API +
+      "/notes?className=" +
+      classSelect.value +
+      "&subject=" +
+      subjectSelect.value
+  )
+    .then(res => res.json())
+    .then(data => {
+      loader.style.display = "none"
+      list.innerHTML = ""
+
+      data.forEach(n => {
+        let pdfLink = ""
+        if (n.pdf) {
+          pdfLink = `
+  <a 
+    href="${API}/uploads/${n.pdf}" 
+    target="_blank"
+    class="pdf-link neon glass ripple-btn"
+  >
+    📄 View PDF
+  </a>
+`
+
+        }
+
+        list.innerHTML += `
+          <div class="note neon">
+            <p>${n.content || ""}</p>
+            ${pdfLink}
+            <br><br>
+            <button onclick="delNote('${n._id}')">Delete</button>
+          </div>
+        `
+      })
+    })
+}
+
+
+function delNote(id) {
+  fetch(API + "/notes/" + id, { method: "DELETE" })
+    .then(() => loadNotes())
+}
+
+classSelect.onchange = subjectSelect.onchange = loadNotes
+loadNotes()
+
+function showFileName() {
+  const file = pdfInput.files[0]
+  document.getElementById("fileName").innerText =
+    file ? "Selected: " + file.name : ""
+}
+
+document.addEventListener("click", function (e) {
+  const target = e.target.closest(".ripple-btn")
+  if (!target) return
+
+  const ripple = document.createElement("span")
+  ripple.className = "ripple"
+
+  const rect = target.getBoundingClientRect()
+  ripple.style.left = e.clientX - rect.left + "px"
+  ripple.style.top = e.clientY - rect.top + "px"
+  ripple.style.width = ripple.style.height =
+    Math.max(rect.width, rect.height) + "px"
+
+  target.appendChild(ripple)
+
+  setTimeout(() => ripple.remove(), 600)
+})
+
+</script>
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
+
